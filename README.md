@@ -34,3 +34,15 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Docker (Coolify)
+
+`Dockerfile` builds a self-contained Next.js server (standalone output) on
+port 3000. `NEXT_PUBLIC_*` are baked in at build time, so in Coolify add
+them as environment variables marked **Build Variable**:
+`NEXT_PUBLIC_CASHIER_USER_ID` (required) and `NEXT_PUBLIC_USE_MOCK`.
+The API address is fixed in `lib/config.ts`.
+
+`/api/print` prints through CUPS (`lp -d POS-80`) on the machine itself, so
+receipts only print where that printer is attached, not from a cloud
+server. `deploy/update.sh` (PM2) works as before.
