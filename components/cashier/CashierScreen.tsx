@@ -3,6 +3,8 @@
 
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { FileText } from "lucide-react";
 import { CASHIER_USER_ID } from "@/lib/config";
 import { apiJson, getBranchInfo, type BranchInfo } from "@/lib/api";
 import { getDeviceId } from "@/lib/device";
@@ -421,6 +423,15 @@ export function CashierScreen({ branchSlug }: { branchSlug: string }) {
                 </button>
               ) : null}
             </div>
+
+            <Link
+              href={branchSlug === "main" ? "/dump" : `/dump/${branchSlug}`}
+              title="የወረቀት ትእዛዞች ማስገቢያ (ሲስተሙ ሲጠፋ የተጻፉ)"
+              className="flex h-12 shrink-0 items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-3 text-sm font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              <FileText className="h-4 w-4" />
+              <span className="hidden sm:inline">ወረቀት</span>
+            </Link>
 
             <ActiveOrdersDialog
               open={ordersOpen}
